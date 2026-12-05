@@ -201,6 +201,9 @@
             box-shadow: 0 4px 16px var(--accent-glow);
             transition: all 0.3s;
             letter-spacing: 0.2px;
+            border: none;
+            cursor: pointer;
+            font-family: var(--font-body);
         }
 
         .nav__phone svg {
@@ -222,6 +225,7 @@
         .btn-primary {
             display: inline-flex;
             align-items: center;
+            justify-content: center;
             gap: 10px;
             background: var(--accent);
             color: #fff;
@@ -273,6 +277,7 @@
         .btn-outline {
             display: inline-flex;
             align-items: center;
+            justify-content: center;
             gap: 10px;
             background: transparent;
             color: var(--text-primary);
@@ -318,6 +323,44 @@
         .burger.active span:nth-child(2) { opacity: 0; transform: translateX(-10px); }
         .burger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
 
+        /* ============ FLOATING CALL BUTTON (FAB) ============ */
+        .fab-call {
+            position: fixed;
+            bottom: 24px;
+            left: 24px;
+            background: var(--accent);
+            color: #fff;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 28px rgba(255, 59, 59, 0.6);
+            z-index: 1500;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s;
+            animation: pulseFab 2s infinite;
+        }
+        
+        .fab-call svg {
+            width: 28px;
+            height: 28px;
+            fill: #fff;
+        }
+
+        .fab-call:hover {
+            background: var(--accent-hover);
+            transform: scale(1.1);
+        }
+
+        @keyframes pulseFab {
+            0% { box-shadow: 0 0 0 0 rgba(255, 59, 59, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(255, 59, 59, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 59, 59, 0); }
+        }
+
         /* ============ SCROLL TO TOP ============ */
         .scroll-top {
             position: fixed;
@@ -326,15 +369,15 @@
             width: 52px;
             height: 52px;
             border-radius: 50%;
-            background: var(--accent);
-            color: #fff;
-            border: none;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text-primary);
             cursor: pointer;
             display: none;
             align-items: center;
             justify-content: center;
             z-index: 1500;
-            box-shadow: 0 8px 28px rgba(255, 59, 59, 0.5);
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.5);
             opacity: 0;
             transform: translateY(20px) scale(0.85);
             transition: opacity 0.35s, transform 0.35s, background 0.3s;
@@ -345,7 +388,7 @@
             width: 22px;
             height: 22px;
             fill: none;
-            stroke: #fff;
+            stroke: var(--text-primary);
             stroke-width: 2.6;
             stroke-linecap: round;
             stroke-linejoin: round;
@@ -357,8 +400,16 @@
             transform: translateY(0) scale(1);
         }
 
+        .scroll-top:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+        }
+
+        .scroll-top:hover svg {
+            stroke: #fff;
+        }
+
         .scroll-top:active {
-            background: var(--accent-hover);
             transform: translateY(0) scale(0.94);
         }
 
@@ -1141,6 +1192,54 @@
             font-size: 15px;
         }
 
+        /* ============ CALL MODAL BUTTONS ============ */
+        .call-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .call-btn {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--bg-dark);
+            border: 1px solid var(--border);
+            padding: 16px 20px;
+            border-radius: var(--radius-sm);
+            text-decoration: none;
+            color: var(--text-primary);
+            transition: all 0.3s;
+        }
+        
+        .call-btn:hover {
+            border-color: var(--accent);
+            background: var(--bg-card-hover);
+            transform: translateX(5px);
+        }
+        
+        .call-btn__info { display: flex; flex-direction: column; }
+        .call-btn__title { font-size: 13px; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 2px;}
+        .call-btn__value { font-size: 18px; font-weight: bold; color: var(--text-primary); }
+        
+        .call-btn__icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 59, 59, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: var(--accent);
+            transition: all 0.3s;
+        }
+        
+        .call-btn:hover .call-btn__icon {
+            background: var(--accent);
+            color: #fff;
+        }
+
         /* Price list inside modal */
         .price-list {
             display: flex;
@@ -1205,60 +1304,6 @@
             min-width: 160px;
         }
 
-        .form-group { margin-bottom: 18px; }
-        .form-group label {
-            display: block;
-            font-size: 13px;
-            font-weight: 600;
-            letter-spacing: 0.5px;
-            text-transform: uppercase;
-            color: var(--text-secondary);
-            margin-bottom: 6px;
-        }
-        .form-group input,
-        .form-group textarea {
-            width: 100%;
-            padding: 12px 16px;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            color: var(--text-primary);
-            font-family: var(--font-body);
-            font-size: 15px;
-            transition: all 0.3s;
-            outline: none;
-            resize: vertical;
-        }
-        .form-group input:focus,
-        .form-group textarea:focus {
-            border-color: var(--accent);
-            box-shadow: 0 0 0 3px rgba(255, 59, 59, 0.15);
-            background: rgba(255, 255, 255, 0.08);
-        }
-        .form-group input::placeholder,
-        .form-group textarea::placeholder { color: #555; }
-
-        /* ============ TOAST ============ */
-        .toast {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            background: var(--bg-card);
-            border: 1px solid var(--accent);
-            border-radius: 12px;
-            padding: 16px 22px;
-            color: var(--text-primary);
-            font-weight: 500;
-            z-index: 3000;
-            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
-            transform: translateY(100px);
-            opacity: 0;
-            transition: all 0.5s;
-            max-width: 350px;
-        }
-
-        .toast.active { transform: translateY(0); opacity: 1; }
-
         /* ============ RESPONSIVE ============ */
         @media (max-width: 1024px) {
             .hero__right { right: -200px; font-size: 250px; }
@@ -1282,7 +1327,7 @@
             .logo__name { font-size: 22px; }
             .logo__icon { width: 46px; height: 46px; }
 
-            /* Мобильное меню — приклеено к низу шапки, без зазоров */
+            /* Мобильное меню */
             .nav {
                 position: absolute;
                 top: 100%;
@@ -1362,6 +1407,14 @@
 
             .modal { padding: 28px 22px; }
             .modal--wide { padding: 28px 22px; }
+            
+            /* Adjust FAB for mobile */
+            .fab-call {
+                width: 56px;
+                height: 56px;
+                bottom: 20px;
+                left: 20px;
+            }
         }
 
         @media (max-width: 480px) {
@@ -1396,8 +1449,8 @@
             .scroll-top {
                 width: 48px;
                 height: 48px;
-                bottom: 18px;
-                right: 18px;
+                bottom: 20px;
+                right: 20px;
             }
             .scroll-top svg { width: 20px; height: 20px; }
         }
@@ -1420,11 +1473,17 @@
 </head>
 <body>
 
+    <!-- ============ FLOATING CALL BUTTON (FAB) ============ -->
+    <button class="fab-call" onclick="openCallModal()" aria-label="Позвонить">
+        <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+    </button>
+
     <!-- ============ HEADER ============ -->
     <header class="header" id="header">
         <div class="container header__inner">
             <a href="#" class="logo">
                 <div class="logo__icon">
+                    <!-- ВАЖНО: Замените файл img/logo.jpg на новый логотип -->
                     <img src="img/logo.jpg" alt="ДВС Сервис">
                 </div>
                 <div class="logo__text">
@@ -1439,10 +1498,10 @@
                 <a href="#advantages" class="nav__link">Преимущества</a>
                 <a href="#reviews" class="nav__link">Отзывы</a>
                 <a href="#contacts" class="nav__link">Контакты</a>
-                <a href="tel:+79144476996" class="nav__phone">
+                <button class="nav__phone" onclick="openCallModal()">
                     <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
-                    +7 914 447-69-96
-                </a>
+                    Позвонить
+                </button>
             </nav>
 
             <button class="burger" id="burger" aria-label="Меню">
@@ -1473,8 +1532,8 @@
                     Профессиональный автосервис полного цикла. Диагностика, ремонт ДВС, ходовой. Гарантия на все виды работ до 12 месяцев, на запасные части до 24 месяцев.
                 </p>
                 <div class="hero__actions">
-                    <button class="btn-primary" onclick="openModal()">
-                        🛠 Записаться в сервис
+                    <button class="btn-primary" onclick="openCallModal()">
+                        📞 Позвонить в сервис
                     </button>
                     <a href="#services" class="btn-outline">
                         Наши услуги
@@ -1746,28 +1805,12 @@
     <section class="cta">
         <div class="container">
             <div class="cta__box reveal">
-                <h3 class="cta__title">Готовы записаться на ремонт?</h3>
-                <p class="cta__text">Позвоните в автосервис, магазин запчастей или эвакуатор — либо оставьте заявку, перезвоним в течение 15 минут.</p>
+                <h3 class="cta__title">Нужен ремонт или консультация?</h3>
+                <p class="cta__text">Позвоните нам напрямую — мы быстро ответим на вопросы, сориентируем по цене и запишем на удобное время.</p>
                 <div class="cta__actions">
-                    <a href="tel:+79144476996" class="btn-primary">
-                        <div class="cta__contact">
-                            <span class="cta__contact-label">📞 Автосервис</span>
-                            <span class="cta__contact-value">+7 914 447-69-96</span>
-                        </div>
-                    </a>
-                    <a href="tel:+79644676996" class="btn-primary">
-                        <div class="cta__contact">
-                            <span class="cta__contact-label">🛒 Магазин запчастей</span>
-                            <span class="cta__contact-value">8 964 467-69-96</span>
-                        </div>
-                    </a>
-                    <a href="tel:+79141414243" class="btn-primary">
-                        <div class="cta__contact">
-                            <span class="cta__contact-label">🚛 Эвакуатор</span>
-                            <span class="cta__contact-value">+7 914 141-42-43</span>
-                        </div>
-                    </a>
-                    <button class="btn-outline" onclick="openModal()">Оставить заявку</button>
+                    <button class="btn-primary" onclick="openCallModal()" style="padding: 16px 40px; font-size: 18px;">
+                        📞 Позвонить нам
+                    </button>
                 </div>
             </div>
         </div>
@@ -1852,31 +1895,38 @@
         </svg>
     </button>
 
-    <!-- ============ MODAL: ЗАПИСЬ ============ -->
-    <div class="modal-overlay" id="modalOverlay">
+    <!-- ============ MODAL: ЗВОНОК ============ -->
+    <div class="modal-overlay" id="callModal">
         <div class="modal">
-            <button class="modal__close" onclick="closeModal()">✕</button>
-            <h3 class="modal__title">Запись в сервис</h3>
-            <p class="modal__text">Оставьте контакты — мы перезвоним и подберём удобное время.</p>
-            <form id="bookingForm" onsubmit="handleSubmit(event)">
-                <div class="form-group">
-                    <label for="name">Ваше имя</label>
-                    <input type="text" id="name" name="name" placeholder="Иван" required>
-                </div>
-                <div class="form-group">
-                    <label for="phone">Телефон</label>
-                    <input type="tel" id="phone" name="phone" placeholder="+7 900 000-00-00" required>
-                </div>
-                <div class="form-group">
-                    <label for="car">Автомобиль (марка, год)</label>
-                    <input type="text" id="car" name="car" placeholder="Toyota Camry, 2018" required>
-                </div>
-                <div class="form-group">
-                    <label for="message">Что нужно сделать?</label>
-                    <textarea id="message" name="message" rows="3" placeholder="Опишите проблему или услугу..."></textarea>
-                </div>
-                <button type="submit" class="btn-primary" style="width: 100%; justify-content: center;">Отправить заявку</button>
-            </form>
+            <button class="modal__close" onclick="closeCallModal()">✕</button>
+            <h3 class="modal__title">Куда вам позвонить?</h3>
+            <p class="modal__text">Выберите нужное направление для быстрой связи</p>
+            
+            <div class="call-buttons">
+                <a href="tel:+79144476996" class="call-btn">
+                    <div class="call-btn__info">
+                        <span class="call-btn__title">🔧 Автосервис (Ремонт)</span>
+                        <span class="call-btn__value">+7 914 447-69-96</span>
+                    </div>
+                    <div class="call-btn__icon">📞</div>
+                </a>
+                
+                <a href="tel:+79644676996" class="call-btn">
+                    <div class="call-btn__info">
+                        <span class="call-btn__title">🛒 Автозапчасти</span>
+                        <span class="call-btn__value">8 964 467-69-96</span>
+                    </div>
+                    <div class="call-btn__icon">📞</div>
+                </a>
+                
+                <a href="tel:+79141414243" class="call-btn">
+                    <div class="call-btn__info">
+                        <span class="call-btn__title">🚛 Эвакуатор</span>
+                        <span class="call-btn__value">+7 914 141-42-43</span>
+                    </div>
+                    <div class="call-btn__icon">📞</div>
+                </a>
+            </div>
         </div>
     </div>
 
@@ -1891,26 +1941,19 @@
                 Цены указаны за работу без учёта стоимости запчастей. Точная смета — после диагностики.
             </div>
             <div class="price-actions">
-                <button class="btn-primary" onclick="closePriceModal(); openModal();">Записаться</button>
-                <a href="tel:+79144476996" class="btn-outline">📞 Позвонить</a>
+                <button class="btn-primary" onclick="closePriceModal(); openCallModal();">📞 Позвонить</button>
+                <a href="tel:+79144476996" class="btn-outline">Напрямую в сервис</a>
             </div>
         </div>
     </div>
-
-    <!-- ============ TOAST ============ -->
-    <div class="toast" id="toast">✅ Заявка отправлена! Мы свяжемся с вами.</div>
 
     <script>
         const header = document.getElementById('header');
         const burger = document.getElementById('burger');
         const nav = document.getElementById('nav');
-        const modalOverlay = document.getElementById('modalOverlay');
+        const callModal = document.getElementById('callModal');
         const priceModal = document.getElementById('priceModal');
-        const toast = document.getElementById('toast');
         const scrollTopBtn = document.getElementById('scrollTop');
-
-        // ============ ОТПРАВКА ФОРМЫ НА ПОЧТУ ============
-        const FORM_EMAIL = 'vasilevsky.alexey@yandex.ru';
 
         // ============ ДАННЫЕ ПРАЙС-ЛИСТОВ ============
         const PRICES = {
@@ -2050,7 +2093,6 @@
                 header.classList.remove('scrolled');
             }
 
-            // Показываем стрелку "наверх" после 300px прокрутки
             if (window.scrollY > 300) {
                 scrollTopBtn.classList.add('visible');
             } else {
@@ -2073,7 +2115,7 @@
             document.body.style.overflow = isOpen ? 'hidden' : '';
         });
 
-        document.querySelectorAll('.nav__link, .nav__phone').forEach(link => {
+        document.querySelectorAll('.nav__link').forEach(link => {
             link.addEventListener('click', () => {
                 burger.classList.remove('active');
                 nav.classList.remove('active');
@@ -2081,76 +2123,32 @@
             });
         });
 
-        // ============ MODAL (ЗАПИСЬ) ============
-        function openModal() {
-            modalOverlay.classList.add('active');
+        // ============ MODAL: ЗВОНОК ============
+        function openCallModal() {
+            // Закрываем мобильное меню, если оно открыто
+            burger.classList.remove('active');
+            nav.classList.remove('active');
+            
+            callModal.classList.add('active');
             document.body.style.overflow = 'hidden';
         }
 
-        function closeModal() {
-            modalOverlay.classList.remove('active');
+        function closeCallModal() {
+            callModal.classList.remove('active');
             document.body.style.overflow = '';
         }
 
-        modalOverlay.addEventListener('click', (e) => {
-            if (e.target === modalOverlay) closeModal();
+        callModal.addEventListener('click', (e) => {
+            if (e.target === callModal) closeCallModal();
         });
 
+        // Закрытие по Esc
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
-                if (modalOverlay.classList.contains('active')) closeModal();
+                if (callModal.classList.contains('active')) closeCallModal();
                 if (priceModal.classList.contains('active')) closePriceModal();
             }
         });
-
-        // ============ ОТПРАВКА ФОРМЫ (FormSubmit.co AJAX) ============
-        async function handleSubmit(e) {
-            e.preventDefault();
-
-            const form = document.getElementById('bookingForm');
-            const submitBtn = form.querySelector('button[type="submit"]');
-            const name = document.getElementById('name').value;
-            const phone = document.getElementById('phone').value;
-            const car = document.getElementById('car').value;
-            const message = document.getElementById('message').value;
-
-            const originalText = submitBtn.textContent;
-            submitBtn.disabled = true;
-            submitBtn.textContent = 'Отправляем...';
-
-            try {
-                const res = await fetch(`https://formsubmit.co/ajax/${FORM_EMAIL}`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'Accept': 'application/json'
-                    },
-                    body: JSON.stringify({
-                        name: name,
-                        phone: phone,
-                        car: car,
-                        message: message || '—',
-                        _subject: '🚗 Новая заявка с сайта ДВС Сервис',
-                        _template: 'table',
-                        _captcha: 'false'
-                    })
-                });
-
-                if (!res.ok) throw new Error('Network response was not ok');
-
-                closeModal();
-                form.reset();
-                toast.classList.add('active');
-                setTimeout(() => toast.classList.remove('active'), 4000);
-
-            } catch (err) {
-                console.error('Ошибка отправки:', err);
-                alert('Не удалось отправить заявку.\nПожалуйста, позвоните нам: +7 914 447-69-96');
-            } finally {
-                submitBtn.disabled = false;
-                submitBtn.textContent = originalText;
-            }
-        }
 
         // ============ REVEAL ON SCROLL ============
         const revealElements = document.querySelectorAll('.reveal');
@@ -2175,30 +2173,6 @@
                 const target = document.querySelector(href);
                 if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
             });
-        });
-
-        // ============ PHONE MASK ============
-        const phoneInput = document.getElementById('phone');
-        phoneInput.addEventListener('input', function() {
-            let value = this.value.replace(/\D/g, '');
-            if (value.startsWith('7') || value.startsWith('8')) value = value.slice(1);
-            if (value.length > 10) value = value.slice(0, 10);
-
-            let formatted = '';
-            if (value.length > 0) {
-                formatted = '+7 ';
-                if (value.length > 3) {
-                    formatted += '(' + value.slice(0, 3) + ') ';
-                    if (value.length > 6) {
-                        formatted += value.slice(3, 6) + '-' + value.slice(6, 8) + '-' + value.slice(8, 10);
-                    } else if (value.length > 3) {
-                        formatted += value.slice(3, 6);
-                    }
-                } else {
-                    formatted += value;
-                }
-            }
-            this.value = formatted;
         });
 
         console.log('%cДВС Сервис 🚗', 'font-size: 24px; color: #ff3b3b; font-weight: bold;');
